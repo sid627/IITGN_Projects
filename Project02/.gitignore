@@ -1,0 +1,10 @@
+/.venv/
+/.ipynb_checkpoints/
+__pycache__/
+.env
+.env.*
+/data/*
+!/data/README.md
+/docs/*
+!/docs/README.md
+/outputs/customer_month_features.csv

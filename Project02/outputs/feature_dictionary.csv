@@ -1,0 +1,15 @@
+feature,family,meaning,source,formula,lookback,availability,missing treatment,expected direction,selected,model transformation
+orders_1m,Purchase,Known qualifying order count,orders,Count by placement,1 month,placed_at and status_updated_at,0,positive,False,None
+orders_3m,Purchase,Known qualifying order count,orders,Count by placement,3 months,placed_at and status_updated_at,0,positive,True,None
+orders_6m,Purchase,Known qualifying order count,orders,Count by placement,6 months,placed_at and status_updated_at,0,positive,False,None
+spend_3m,Purchase,Recent known merchandise spend,"orders, order_items",Sum line totals by qualifying placement,3 months,placed_at and status_updated_at,0,positive,False,None
+basket_6m,Purchase,Mean merchandise per known qualifying order,"orders, order_items",Mean order basket totals,6 months,placed_at and status_updated_at,Missing without purchases,positive,False,None
+recency_days,Purchase,Days since last known qualifying placement,orders,Whole days from latest known placement to cutoff,All available,placed_at and status_updated_at,Undefined in CSV; model uses train median and indicator,negative,True,Divide by 30; add no_known_purchase indicator
+late_3m,Delivery,Completed late deliveries,"deliveries, orders",Count actual deliveries with days_late > 0,3 months,delivered_at,0,negative,True,None
+late_rate_3m,Delivery,Fraction of completed deliveries late,"deliveries, orders",Late count divided by completed deliveries,3 months,delivered_at,Missing without deliveries,negative,False,None
+tickets_3m,Support,Recently opened support tickets,support_tickets,Count by opening timestamp,3 months,opened_at,0,negative,True,None
+open_tickets,Support,Cases still open at cutoff,support_tickets,Count opened before cutoff with resolution absent or at/after cutoff,All available,opened_at and resolved_at,0,negative,True,None
+rating_mean,Feedback,Average feedback rating,customer_feedback,Mean submitted rating,All available,submitted_at,Missing without ratings,positive,False,None
+sessions_1m,Engagement,Sessions started and completed,app_sessions,Count by start date; completed before cutoff,1 month,started_at + duration_seconds,0,positive,True,None
+cart_1m,Engagement,Add-to-cart actions in completed sessions,app_sessions,Sum counts by session start,1 month,started_at + duration_seconds,0,positive,False,None
+outreach_3m,Outreach,Past outreach attempts,service_outreach,Count by attempt date,3 months,contacted_at,0,uncertain,False,None
